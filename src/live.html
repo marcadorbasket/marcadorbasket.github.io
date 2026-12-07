@@ -129,7 +129,7 @@ return`<div class="g">${L.tops}</div><div class="tps">${c(L.tPts,best(2),2,'pts'
 function tmTick(){const e=document.getElementById('tmr');if(!e||!M||!M.tmo)return;const r=Math.max(0,Math.ceil((M.tmo[1]-Date.now())/1000));e.textContent=Math.floor(r/60)+':'+String(r%60).padStart(2,'0');if(r<=0){M.tmo=null;draw()}}setInterval(tmTick,1000);
 function ckTick(){const e=document.getElementById('ck');if(!e||!M||!M.ck)return;let r=M.ck[0]-(M.ck[1]?Date.now()-M.ts:0);r=Math.max(0,r);const t=Math.ceil(r/1000);e.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
 setInterval(ckTick,250);
-function take(txt){try{const m=JSON.parse(txt);if(!m||m.v!==1)return;if(m.li&&/^data:image\/jpeg;base64,/.test(m.li)){LOGO=m.li;try{localStorage.setItem('lg_'+topic,LOGO)}catch(e){}}if(m.k==='logo'){if(M)draw();return}if(!M||m.ts>=M.ts){const o=M;M=m;draw();if(LIVE)react(o,m)}}catch(e){}}
+const LVER=2;function take(txt){try{const mv=JSON.parse(txt);if(mv&&mv.lv>LVER){const k='lvr'+mv.lv;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,1);location.reload();return}}}catch(e){}try{const m=JSON.parse(txt);if(!m||m.v!==1)return;if(m.li&&/^data:image\/jpeg;base64,/.test(m.li)){LOGO=m.li;try{localStorage.setItem('lg_'+topic,LOGO)}catch(e){}}if(m.k==='logo'){if(M)draw();return}if(!M||m.ts>=M.ts){const o=M;M=m;draw();if(LIVE)react(o,m)}}catch(e){}}
 
 /* ===== La grada ===== */
 const FB='https://marcadorbasket-f0345-default-rtdb.europe-west1.firebasedatabase.app';
