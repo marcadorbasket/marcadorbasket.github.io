@@ -440,7 +440,7 @@ body.playing #bCfg{display:block}
 .mteam img{width:28px;height:28px;border-radius:6px;object-fit:cover;background:#fff}
 .mvs{text-align:center;font:800 14px 'Barlow Condensed',system-ui;color:#888;margin:6px 0;letter-spacing:2px}
 #rival{width:100%}
-.tinfo{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-4px 0 10px}
+.tinfo{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:-4px 0 10px}
 .tinfo .q{gap:4px}.tinfo .q button{padding:6px 9px;font-size:13px;min-width:0}
 .score.sb{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:6px;padding:12px 10px}
 .sbt{display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center}
@@ -450,7 +450,7 @@ body.playing #bCfg{display:block}
 #rvb{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer;border-radius:12px;padding:2px 4px}
 #rvb.pop{animation:pop .35s ease-out}#rvb.gdel{background:rgba(0,0,0,.25)}
 .rhint{font-size:10.5px;opacity:.7;margin-top:4px;white-space:nowrap}
-#tfal{font-size:13px;color:#ccc;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.06)}#tfal b.bR{color:#30d158}#tfal.bonus{background:rgba(255,214,10,.2);color:#ffd60a;border:1px solid rgba(255,214,10,.5)}
+#tfal{display:none!important;font-size:13px;color:#ccc;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.06)}#tfal b.bR{color:#30d158}#marc{position:relative}.tfc{position:absolute;bottom:10px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.35);color:#eee;font:700 13px/24px system-ui;font-style:normal;text-align:center}.tfc.l{left:12px}.tfc.r{right:12px}.tfc.bY{background:#ffd60a;color:#000;box-shadow:0 0 8px rgba(255,214,10,.6)}.tfc.bG{background:#30d158;color:#000}#tfal.bonus{background:rgba(255,214,10,.2);color:#ffd60a;border:1px solid rgba(255,214,10,.5)}
 #bTM{padding:7px 12px;font-size:13px}#bTM:disabled{opacity:.4}
 #toastb{margin-top:10px;max-height:0;opacity:0;overflow:hidden;border-radius:12px;background:#1f3a26;border:1px solid #30d158;color:#fff;font-size:16px;font-weight:700;text-align:center;padding:0 12px;transition:max-height .25s,opacity .25s,padding .25s}
 #toastb{pointer-events:none}#toastb.flt{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:115;margin:0;box-shadow:0 10px 30px rgba(0,0,0,.6)}#toastb.mal{background:#3a1f1f;border-color:#ff453a}#toastb.on{max-height:60px;opacity:1;padding:11px 12px;animation:tIn .35s ease-out}@keyframes tIn{0%{transform:scale(.92)}60%{transform:scale(1.03)}100%{transform:none}}
@@ -521,7 +521,7 @@ rtN++;clearTimeout(rtT);rtT=setTimeout(()=>{const n=Math.min(rtN,3);rtN=0;rivPt(
 z.addEventListener('pointerup',fin);z.addEventListener('pointercancel',fin)}
 function marcador(P){const R=rivP(S.ev),rn=esc(S.rival||L.noRival),btn=`<small class="rhint">${L.rivHint}</small>`;
 const us=`<div class="sbt us" onclick="verParc()"><span>${esc(TEAM)}</span><b>${P}</b></div>`,them=`<div class="sbt rv" id="rvb"><span>${rn}</span><b>${R}</b>${btn}</div>`,
-dash='<div class="sbd">–</div>',lv=EQ()&&EQ().live&&!EQ().liveOff?`<em class="livec">● ${L.liveChip}<span id="gradaN">${gradaTxt()}</span></em>`:'',rc=racha(S.ev),rb=t=>rc.n>=6&&rc.t===t?`<em class="racha ${t==='U'?'rU':'rT'}">${t==='U'?'🔥':'⚠️'}${rc.n}-0</em>`:'';return lv+(S.loc==='V'?them.replace('<b>',rb('T')+'<b>')+dash+us.replace('<b>',rb('U')+'<b>'):us.replace('<b>',rb('U')+'<b>')+dash+them.replace('<b>',rb('T')+'<b>'))}
+dash='<div class="sbd">–</div>',lv=EQ()&&EQ().live&&!EQ().liveOff?`<em class="livec">● ${L.liveChip}<span id="gradaN">${gradaTxt()}</span></em>`:'',rc=racha(S.ev),rb=t=>rc.n>=6&&rc.t===t?`<em class="racha ${t==='U'?'rU':'rT'}">${t==='U'?'🔥':'⚠️'}${rc.n}-0</em>`:'';const fu=tFal(),fr=tFalR(),ci=(n,sd,c)=>`<i class="tfc ${sd} ${n>=4?c:''}">${n}</i>`,V=S.loc==='V';return lv+(V?them.replace('<b>',rb('T')+'<b>')+dash+us.replace('<b>',rb('U')+'<b>'):us.replace('<b>',rb('U')+'<b>')+dash+them.replace('<b>',rb('T')+'<b>'))+(V?ci(fr,'l','bG')+ci(fu,'r','bY'):ci(fu,'l','bY')+ci(fr,'r','bG'))}
 function racha(ev){let t=null,n=0;ev.forEach(e=>{let x=null,p=0;if(isR(e)){x='T';p=+e.k[1]}else if(e.p&&PTSK[e.k]){x='U';p=PTSK[e.k]}if(!x)return;if(x===t)n+=p;else{t=x;n=p}});return{t,n}}
 function parc(m){const nq=Math.max(4,...m.ev.map(e=>e.q||1),m===S?S.q:0),us=[],th=[],hasR=m.ev.some(isR),jq=Math.max(m===S?S.q:0,...m.ev.map(e=>e.q||1),1);for(let q=1;q<=nq;q++){const e=m.ev.filter(x=>x.q===q);us.push(st(e,null).PTS);th.push(rivP(e))}return{nq,jq,us,th:hasR?th:null}}
 function ptab(m){const P=parc(m),V=m.loc==='V',rv=esc(m.rival||L.noRival),Ta=P.us.reduce((a,b)=>a+b,0),Tb=P.th?P.th.reduce((a,b)=>a+b,0):(m.rp===''||m.rp==null?'–':m.rp);
