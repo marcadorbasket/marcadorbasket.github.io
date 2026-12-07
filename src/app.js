@@ -390,7 +390,8 @@ div#ajustes{position:fixed;inset:0;z-index:125;background:#0b0b0c!important;disp
 .tabs button{display:flex!important;flex-direction:column;align-items:center;gap:2px;padding:7px 0 6px!important;border-radius:24px!important;background:transparent!important;border:0!important;box-shadow:none!important;color:#f2f2f2!important;font-size:10.5px!important;font-weight:600}
 .tabs button .ico{width:24px;height:24px}.tabs button.on{background:rgba(255,255,255,.1)!important;color:var(--acc)!important}
 body{padding-bottom:calc(env(safe-area-inset-bottom) + 92px)!important}
-body.bedit .tabs{display:none!important}#toastb.flt{bottom:calc(env(safe-area-inset-bottom) + 86px)!important}
+body.bedit .tabs{display:none!important}
+.tabs{transition:transform .25s ease}body.tbh:not(.tbs) .tabs{transform:translateY(calc(100% + 30px))}body.tbh{padding-bottom:calc(env(safe-area-inset-bottom) + 34px)!important}#tbhd{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 6px);z-index:109;width:110px;height:22px;border:0;background:none;padding:0}#tbhd i{display:block;margin:8px auto 0;width:56px;height:5px;border-radius:3px;background:rgba(255,255,255,.35)}body.tbh:not(.tbs) #tbhd{display:block}#toastb.flt{bottom:calc(env(safe-area-inset-bottom) + 86px)!important}
 #acts button{position:relative}#acts .bc{position:absolute;top:4px;left:7px;font-style:normal;font-size:13px;font-weight:900;opacity:0;transition:opacity .2s}#acts .bc.on{opacity:.95}
 #acts .bp{position:absolute;left:0;right:0;bottom:3px;font-size:10.5px;font-weight:600;opacity:.8;text-align:center;line-height:1}
 #subm .hp{position:absolute;inset:0;opacity:.011;z-index:1;margin:0;border-radius:50%;overflow:hidden}#subm .hp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:.011}#subm.drg .hp{display:none}
@@ -610,8 +611,11 @@ const VERT=['REB','AS','RB','TP','FA','FR','MIN'];
 const SHORT={PJ:'PJ',PTS:'PTS',T2:'T2',T3:'T3',TL:'TL'};
 const KM=['J','PTS','T2','T3','TL','REB','AS','RB','TP','FA','FR'];
 function tablaDe(jug,ev,el,mn){const ph=jug.map(actual),hm=mn&&Object.values(mn).some(v=>v>0),ks=hm?[...KM,'MIN']:KM;const rows=ph.map(j=>{const f=fila(dn(j),st(ev,j.id));if(hm)f.push(Math.round((mn[j.id]||0)/60000));return f});const t=fila(L.total,st(ev,null));if(hm)t.push('');rows.push(t);pinta(el,ks,rows,ph);return[head(ks),...rows]}
+let TBT=null;function tbShow(){document.body.classList.add('tbs');clearTimeout(TBT);TBT=setTimeout(()=>document.body.classList.remove('tbs'),4000)}
+function tbUpd(){let h=$('tbhd');if(!h){h=document.createElement('button');h.id='tbhd';h.innerHTML='<i></i>';h.onclick=tbShow;document.body.appendChild(h)}const on=curTab==='partido'&&S.view==='play';document.body.classList.toggle('tbh',on);if(!on)document.body.classList.remove('tbs')}
+(()=>{let y0=null;addEventListener('touchstart',e=>{const t=e.touches[0];y0=document.body.classList.contains('tbh')&&t.clientY>innerHeight-80?t.clientY:null},{passive:true});addEventListener('touchmove',e=>{if(y0!=null&&y0-e.touches[0].clientY>25){y0=null;tbShow()}},{passive:true})})();
 function vtogDraw(){const c=compacto();document.querySelectorAll('#vtog button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='1')===c))}
-function render(){try{vtogDraw()}catch(_){}try{tabLP()}catch(_){}
+function render(){try{vtogDraw();tbUpd()}catch(_){}try{tabLP()}catch(_){}
 $('lista').innerHTML=S.jug.map(j=>`<div><input type="number" inputmode="numeric" placeholder="${L.num}" value="${esc(j.d)}" style="width:64px;padding:8px" onchange="cambiaD(${j.id},this.value)"><span class="info plnm">${esc(j.n)}</span><button onclick="delP(${j.id})">✕</button></div>`).join('')||`<p style="color:#888">${L.addHint}</p>`;
 const ae=document.activeElement;if(ae!==$('rival'))$('rival').value=S.rival||'';$('fecha').value=S.fecha||'';
 $('sel').innerHTML=S.jug.filter(j=>S.pista.includes(j.id)).map(j=>{const x=st(S.ev,j.id),f=x.FA;return`<button class="${cambio?(OUT.includes(j.id)?'sel':''):(cur===j.id?'on':'')}" data-id="${j.id}" onclick="if(cambio)tocaPista(${j.id})">${j.f?av(j):jer(j.d,1)}${nm2(j)}${f?`<span class="fb f${Math.min(f,5)}">${f}</span>`:''}<span class="ppl${x.PTS?'':' z'}"><b>${x.PTS}</b> pts</span></button>`}).join('');
