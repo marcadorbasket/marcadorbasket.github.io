@@ -1013,7 +1013,7 @@ const z=v=>v?'':' z';
 const sh=(s,k)=>{const mk=s[k+'+'],t=mk+s[k+'-'];return`<div class="c qs${z(t)}"><b>${mk}/${t}</b><i>${t?Math.round(mk*100/t)+'%':'&nbsp;'}</i></div>`};
 const row=(lab,s,cls)=>`<div class="r ${cls||''}">${lab}<div class="c pt">${s.PTS}</div>${sh(s,'T2')}${sh(s,'T3')}${sh(s,'TL')}<div class="c sep${z(reb(s))}"><b>${reb(s)}</b></div>${['AS','RB','TP','FA'].map(k=>`<div class="c${z(s[k])}"><b>${s[k]}</b></div>`).join('')}</div>`;
 const hd=`<div class="r h"><div class="n"></div><div class="c pt">${L.pts.toUpperCase()}</div><div class="c qs">T2</div><div class="c qs">T3</div><div class="c qs">TL</div><div class="c sep">REB</div>${['AS','RB','TP','FA'].map(k=>`<div class="c">${AB[k]}</div>`).join('')}</div>`;
-const tnm=p=>!p?'':p.all.length===1?esc(sn(p.j)):p.all.length===2?p.all.map(q=>esc(sn(q.j))).join(' · '):L.tieN(p.all.length);
+const tnm=p=>!p?'':p.all.length===1?esc(sn(p.j)):p.all.length===2?p.all.map(q=>esc(sn(q.j))).join('<br>'):L.tieN(p.all.length);
 const chip=(p,lab,v)=>`<div class="ch"><b>${p?v(p.s):'–'}</b><span>${lab}</span><em>${tnm(p)}</em></div>`;
 $('share').innerHTML=`<style>
 #share{background:radial-gradient(120% 60% at 50% 0%,#5c0a0f 0%,#1a0507 55%,#070707 100%);padding:0;display:flex;flex-direction:column;align-items:center}
