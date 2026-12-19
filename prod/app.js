@@ -767,7 +767,12 @@ return blk('L')+blk('V')+`<button style="width:100%;margin-top:6px" onclick="S.k
 function togConv(id){S.noConv=S.noConv||[];if(S.noConv.includes(id))S.noConv=S.noConv.filter(x=>x!==id);else{S.noConv.push(id);S.pista=S.pista.filter(x=>x!==id);if(cur===id)cur=null}save();render()}
 const EQ=()=>CL.equipos.find(e=>e.id===CL.activo)||CL.equipos[0];
 const CLB=(e)=>CL.clubs.find(c=>c.id===(e||EQ()).club)||CL.clubs[0];
-const CAT=()=>EQ()?EQ().cat:L.cat;
+const CATW=[['Femenino','Femení'],['Masculino','Masculí'],['Mixto','Mixt'],['Cadete','Cadet'],['Alevín','Aleví'],['Benjamín','Benjamí'],['Junior','Júnior'],['Sénior','Sènior']];
+function catL(t){if(!t)return t;const ca=LANG==='ca',up=(w,o)=>w===w.toUpperCase()?o.toUpperCase():o;
+if(ca){t=t.replace(/\b1\.?\s*(er|º|o)\s*año\b/giu,m=>up(m,'1r any')).replace(/\b2\.?\s*(º|o|do)\s*año\b/giu,m=>up(m,'2n any')).replace(/primer año/giu,m=>up(m,'primer any')).replace(/segundo año/giu,m=>up(m,'segon any'))}
+else{t=t.replace(/\b1r\s*any\b/giu,m=>up(m,'1.er año')).replace(/\b2n\s*any\b/giu,m=>up(m,'2.º año')).replace(/primer any/giu,m=>up(m,'primer año')).replace(/segon any/giu,m=>up(m,'segundo año'))}
+CATW.forEach(([es,c])=>{const f=ca?es:c,o=ca?c:es;t=t.replace(new RegExp('(^|[^\\p{L}])('+f+')(?![\\p{L}])','giu'),(m,a,w)=>a+up(w,o))});return t}
+const CAT=()=>catL(EQ()?EQ().cat:L.cat);
 const ACC=()=>(CLB()&&CLB().acc)||'#D7141A';
 function logoDe(c){if(!c)return'icon.svg';if(c.logo)return c.logo;const ini=(c.nombre||'?').replace(/^(CB|CE|UE|AE|Club|Bàsquet|Basket|Básquet)\s+/i,'').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();return'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='${c.acc}'/><circle cx='50' cy='50' r='40' fill='none' stroke='#fff' stroke-width='5'/><text x='50' y='63' font-family='Arial Black,Arial' font-weight='900' font-size='36' fill='#fff' text-anchor='middle'>${ini}</text></svg>`)}
 function aplicaClub(){const c=CLB();TEAM=c?c.nombre:L.myTeam;LOGO=logoDe(c);document.documentElement.style.setProperty('--acc',ACC());KIT=kitDe(S)}
@@ -1013,8 +1018,8 @@ const z=v=>v?'':' z';
 const sh=(s,k)=>{const mk=s[k+'+'],t=mk+s[k+'-'];return`<div class="c qs${z(t)}"><b>${mk}/${t}</b><i>${t?Math.round(mk*100/t)+'%':'&nbsp;'}</i></div>`};
 const row=(lab,s,cls)=>`<div class="r ${cls||''}">${lab}<div class="c pt">${s.PTS}</div>${sh(s,'T2')}${sh(s,'T3')}${sh(s,'TL')}<div class="c sep${z(reb(s))}"><b>${reb(s)}</b></div>${['AS','RB','TP','FA'].map(k=>`<div class="c${z(s[k])}"><b>${s[k]}</b></div>`).join('')}</div>`;
 const hd=`<div class="r h"><div class="n"></div><div class="c pt">${L.pts.toUpperCase()}</div><div class="c qs">T2</div><div class="c qs">T3</div><div class="c qs">TL</div><div class="c sep">REB</div>${['AS','RB','TP','FA'].map(k=>`<div class="c">${AB[k]}</div>`).join('')}</div>`;
-const tnm=p=>!p?'':p.all.length===1?esc(sn(p.j)):p.all.length===2?p.all.map(q=>esc(sn(q.j))).join(' · '):L.tieN(p.all.length);
-const chip=(p,lab,v)=>`<div class="ch"><b>${p?v(p.s):'–'}</b><span>${lab}</span><em>${tnm(p)}</em></div>`;
+const tnm=p=>!p?'':p.all.length===1?esc(sn(p.j)):p.all.length===2?p.all.map(q=>esc(sn(q.j))).join('<br>'):L.tieN(p.all.length);
+const chip=(p,lab,v)=>`<div class="ch"><b>${p?v(p.s):'–'}</b><span${lab.length>12?' class="lgl"':''}>${lab}</span><em>${tnm(p)}</em></div>`;
 $('share').innerHTML=`<style>
 #share{background:radial-gradient(120% 60% at 50% 0%,#5c0a0f 0%,#1a0507 55%,#070707 100%);padding:0;display:flex;flex-direction:column;align-items:center}
 #share .sw{width:100%;display:flex;justify-content:center;padding:8px 6px 0;overflow:hidden}
@@ -1034,7 +1039,7 @@ $('share').innerHTML=`<style>
 #share .bd2 .w{background:rgba(40,170,80,.85)}.bd2 .l{background:rgba(0,0,0,.55)}.bd2 .d{background:rgba(255,255,255,.2)}
 #share .chs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:8px}
 #share .ch{border-radius:12px;padding:6px 4px;text-align:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15)}
-#share .ch b{display:block;font-size:20px;line-height:1}.ch span{display:block;font-size:7.6px;text-transform:uppercase;letter-spacing:0;opacity:.75;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ch em{display:block;font-style:normal;font-size:11px;font-weight:700}
+#share .ch b{display:block;font-size:20px;line-height:1}.ch span{display:block;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0;opacity:.9;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ch em{display:block;font-style:normal;font-size:11px;font-weight:700}
 #share .k{display:flex;flex-direction:column}#share .tb{flex:1;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12)}
 #share .r{display:grid;grid-template-columns:1fr 30px repeat(3,35px) 28px repeat(4,25px);align-items:center;min-height:31px;flex:1;padding:0 4px;border-top:1px solid rgba(255,255,255,.07)}
 #share .r:nth-child(even){background:rgba(255,255,255,.035)}
@@ -1048,7 +1053,7 @@ $('share').innerHTML=`<style>
 #share .c.pt{font-size:17px;font-weight:900}.c.qs b{font-size:11px}
 #share .c.z b,#share .c.z{opacity:.35}
 #share .k,#share .k *{font-family:'Barlow Condensed',system-ui,sans-serif}
-#share .n,#share .lg,#share .ch span{font-family:system-ui,-apple-system,sans-serif}
+#share .n,#share .lg,#share .ch span{font-family:system-ui,-apple-system,sans-serif}#share .ch span.lgl{font-size:7.9px}
 #share .sb .s{font-size:42px!important;font-weight:800!important;letter-spacing:0!important}
 #share .sb .t{font-size:15px!important;font-weight:700!important;letter-spacing:1px!important}
 #share .ch b{font-size:24px!important;font-weight:800}
